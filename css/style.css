@@ -1,0 +1,838 @@
+@charset "UTF-8";
+
+/* 共通 */
+html {
+  font-size: 100%;
+}
+
+body {
+  background-color: #536844;
+  background-repeat: repeat;
+  font-family: "Zen Old Mincho", serif;
+  font-size: 1.25rem;
+  color: #f4fcff;
+  font-weight: 400;
+}
+
+a {
+  text-decoration: none;
+  color: #333;
+}
+
+li {
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+}
+
+h2 {
+  font-weight: 600;
+}
+
+.wrapper {
+  width: 90%;
+  max-width: 1440px;
+  margin: auto;
+}
+
+.keep-wrap {
+  /* 改行を挿入するかどうかを指定 */
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+/* ヘッダー */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 999;
+  padding-bottom: 13px;
+
+  background-color: rgba(233, 239, 230, 0.4);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+
+.header-contents {
+  margin-top: 15px;
+}
+
+.header-inner {
+  width: 90%;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+header h1 {
+  width: 214px;
+  line-height: 0;
+}
+
+.ham-btn {
+  display: none;
+}
+
+header nav ul {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-weight: 700;
+}
+
+header nav ul a {
+  color: #273022;
+}
+
+/* コンセプト */
+#concept {
+  background: linear-gradient(
+    180deg,
+    rgba(25, 55, 66, 0) 0%,
+    rgba(25, 55, 66, 0.975) 60%,
+    rgba(25, 55, 66, 1) 100%
+  );
+  padding-top: 1176px;
+  padding-bottom: 150px;
+}
+
+#concept::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+
+  background-image: url("../img/mv.webp");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: 0 0;
+
+  z-index: -1;
+}
+
+/* コンセプト以降は画像を非表示 */
+.hide-mv::before {
+  opacity: 0;
+}
+
+.concept-contents {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  margin-bottom: 57px;
+  align-items: flex-start;
+}
+
+.catch-copy {
+  /* 縦書きにする */
+  writing-mode: vertical-rl;
+  /* 行内のテキストの向き */
+  text-orientation: upright;
+  /* テキストの字間スペース */
+  letter-spacing: 0.5em;
+  line-height: 70px;
+  font-weight: 600;
+}
+
+.catch-copy span:nth-of-type(1) {
+  margin-top: 100px;
+}
+
+.catch-copy span:nth-of-type(2) {
+  margin-top: 200px;
+}
+
+.concept-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  background-image: url(../img/logo.svg);
+  background-size: 30%;
+  background-repeat: no-repeat;
+  background-position: 35% 52%;
+}
+
+.concept-text p {
+  margin-top: 113px;
+  line-height: 2.3em;
+  font-weight: 500;
+}
+
+.concept-img {
+  position: relative;
+}
+
+.concept-tea-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 30%;
+}
+
+.concept-graden-img {
+  padding-top: 30%;
+  padding-left: 15%;
+  width: 85%;
+}
+
+.thought {
+  display: flex;
+  /* 左右反対にする */
+  flex-direction: row-reverse;
+  gap: 78px;
+}
+
+.thought-text {
+  display: grid;
+  gap: 10px;
+  width: fit-content;
+  margin: auto;
+}
+
+.thought-text h2 {
+  font-weight: 600;
+}
+
+.thought-text p {
+  font-weight: 500;
+}
+
+.factory-img {
+  max-width: 709px;
+  width: 100%;
+}
+
+.factory-img img {
+  aspect-ratio: 709 / 297;
+  object-fit: cover;
+}
+
+/* 商品紹介 */
+.products {
+  background-color: #536844;
+
+  &::after {
+    display: block;
+    content: "";
+    height: 100%;
+    background-image: url(../img/texture02.webp);
+  }
+}
+
+.product-tl {
+  text-align: center;
+}
+
+.product-tl h2 {
+  font-weight: 600;
+}
+
+.product-tl p {
+  margin-top: 18px;
+  line-height: 2.3em;
+  color: #0d1805;
+}
+
+#products ul {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 34px;
+  margin-top: 98px;
+}
+
+#products li {
+  position: relative;
+  isolation: isolate;
+
+  background-color: #f7fff3;
+  padding: 22px 19px;
+}
+
+#products li::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background-image: url(../img/texture.webp);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  background-blend-mode: multiply;
+  opacity: 0.4;
+  z-index: -1;
+}
+
+#products li img {
+  aspect-ratio: 395 / 343;
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+}
+
+#products li h3 {
+  margin-top: 28px;
+  text-align: center;
+  font-weight: 600;
+}
+
+#products li p {
+  margin-top: 13px;
+}
+
+/* 手順について */
+#procedure {
+  margin-top: 150px;
+  background-image: url(../img/obi02.webp);
+  background-size: 120%;
+  background-repeat: no-repeat;
+  background-position: 50% bottom;
+}
+
+.procedure-text {
+  padding-top: 90px;
+  padding-bottom: 86px;
+}
+
+.procedure-text h2 {
+  font-size: 2.25rem;
+  font-weight: 600;
+}
+
+.procedure-text p {
+  margin-top: 16px;
+  line-height: 2.3em;
+}
+
+.procedure-text a {
+  display: inline-block;
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-top: 16px;
+  padding: 5px 33px 5px 11px;
+  border: 1px solid #384531;
+  background-color: #f3f3f3;
+}
+
+/* 店舗限定カフェ */
+/* 注意：全てpositionで配置せず、基準となるもをmarginやpaddingで指定 */
+.cafe-contents {
+  position: relative;
+  padding-top: 190px;
+
+  background-image: url(../img/kumo03.webp), url(../img/kumo03.webp);
+  background-repeat: no-repeat, no-repeat;
+  background-size: 25%;
+  background-position:
+    -18% 2%,
+    110% 100%;
+}
+
+.cafe {
+  width: 100%;
+  max-width: 30%;
+  aspect-ratio: 579 / 391;
+}
+
+.menu1 {
+  position: absolute;
+  top: 13%;
+  left: 40%;
+
+  width: 100%;
+  max-width: 19%;
+  aspect-ratio: 382 / 251;
+}
+
+.menu1 span {
+  position: relative;
+}
+
+.menu1 span::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 100%;
+  /* 親要素基準ではなく、子要素の基準で配置する
+  positionではなくtranslateで指定することで親要素に合わせてサイズが小さくなる */
+  translate: -20% -80%;
+
+  display: inline-block;
+  aspect-ratio: 370/126.81;
+  /* vw：画面幅の20%のサイズ */
+  width: 20vw;
+  background-image: url(../img/kumo03.webp);
+  background-size: contain;
+}
+
+.menu2 {
+  position: absolute;
+  top: 22%;
+  right: 0;
+
+  width: 100%;
+  max-width: 17%;
+  aspect-ratio: 341 / 377;
+}
+
+/* 下の方に配置する要素はbottom基準で配置する */
+.menu3 {
+  position: absolute;
+  bottom: 4%;
+  left: 7%;
+
+  width: 100%;
+  max-width: 19%;
+  aspect-ratio: 367 / 385;
+}
+
+.menu3 span {
+  position: relative;
+}
+
+.menu3 span::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  right: 100%;
+  display: inline-block;
+  translate: 50% -60%;
+  aspect-ratio: 249.53 / 108.8;
+  width: 13vw;
+  background-image: url(../img/kumo04.webp);
+  background-size: contain;
+}
+
+.menu4 {
+  margin-top: 8%;
+  margin-left: 35%;
+  width: 100%;
+  max-width: 26%;
+  aspect-ratio: 382 / 251;
+}
+
+.menu5 {
+  position: absolute;
+  bottom: 10%;
+  right: 5%;
+
+  width: 100%;
+  max-width: 26%;
+  aspect-ratio: 507 / 299;
+}
+
+.cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.about-cafe h2 {
+  font-weight: 600;
+}
+
+.about-text {
+  text-align: center;
+}
+
+.about-text p {
+  margin-top: 20px;
+  line-height: 2.3em;
+  color: #0d1805;
+}
+
+/* 店舗情報 */
+#shop-info {
+  position: relative;
+  isolation: isolate;
+
+  background-color: #f7fff3;
+  color: #273022;
+  margin-top: 150px;
+  padding-bottom: 150px;
+}
+
+#shop-info::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background-image: url(../img/texture.webp);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  background-blend-mode: multiply;
+  opacity: 0.4;
+  z-index: -1;
+}
+
+.shop-info-title {
+  padding-top: 150px;
+  text-align: center;
+}
+
+.shop-info-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+  align-items: center;
+  margin-top: 80px;
+  gap: 15px;
+}
+
+.shop-info-img {
+  text-align: center;
+}
+
+.shop-info-img img {
+  width: 31%;
+}
+
+.address {
+  display: grid;
+  gap: 13px;
+  width: fit-content;
+  margin: auto;
+  margin-top: 31.5px;
+}
+
+.address div {
+  display: flex;
+  font-size: 1.5rem;
+}
+
+.address dt {
+  width: 270px;
+  font-weight: 600;
+}
+
+.location-map iframe {
+  width: 100%;
+  aspect-ratio: 679/321;
+}
+
+/* フッター */
+footer {
+  justify-content: center;
+  position: relative;
+  isolation: isolate;
+
+  background-image: url(../img/footer.webp);
+  background-size: 120%;
+  background-repeat: no-repeat;
+  background-position: 50% bottom;
+}
+
+footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+
+  background-color: rgb(25, 55, 66, 83%);
+  z-index: -1;
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.footer-inner ul {
+  padding-top: 60px;
+  padding-bottom: 59px;
+}
+
+.footer-inner ul {
+  display: grid;
+  gap: 23px;
+}
+
+.footer-inner ul li a {
+  color: #f4fcff;
+}
+
+@media screen and (max-width: 1185px) {
+  /* ヘッダー */
+  /* ハンバーガーメニュー */
+  /* ボタン 閉じている時 */
+  .ham-cont {
+    display: none;
+  }
+
+  .ham-btn {
+    /* 優先順位 */
+    z-index: 999;
+
+    background-color: #193742;
+    width: 40px;
+    height: 40px;
+    border-radius: 4px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ハンバーがメニューの3本線 */
+  .ham-btn span {
+    display: inline-block;
+    width: 24px;
+    height: 3px;
+    background-color: #f8f8ff;
+    border-radius: 4px;
+    position: relative;
+  }
+
+  /* ::beforeと::afterは擬似要素 */
+  .ham-btn span::before {
+    content: "";
+    display: inline-block;
+    width: 24px;
+    height: 3px;
+    background-color: #f8f8ff;
+    border-radius: 4px;
+    position: absolute;
+    transition: all 0.5s;
+  }
+
+  .ham-btn span::after {
+    content: "";
+    display: inline-block;
+    width: 24px;
+    height: 3px;
+    background-color: #f8f8ff;
+    border-radius: 4px;
+    position: absolute;
+    transition: all 0.5s;
+  }
+
+  .ham-btn span::before {
+    left: 0;
+    top: -7px;
+  }
+
+  .ham-btn span::after {
+    left: 0;
+    top: 7px;
+  }
+
+  /* ハンバーガーメニュー ボタン　開いている時 */
+  .position-static {
+    position: static;
+    translate: none;
+  }
+
+  .open .ham-btn span {
+    position: fixed;
+    /*  右から24px離れた位置 */
+    right: 24px;
+    top: 24px;
+    /* 優先順位 */
+    z-index: 999;
+
+    background-color: #f4fcff;
+    width: 40px;
+    height: 40px;
+    border-radius: 4px;
+  }
+
+  .open .ham-btn span::before {
+    background-color: #193742;
+  }
+
+  .open .ham-btn span::after {
+    background-color: #193742;
+  }
+
+  .open .ham-btn span::before {
+    top: 15px;
+    right: 10px;
+    rotate: 45deg;
+  }
+
+  .open .ham-btn span::after {
+    top: 15px;
+    right: 10px;
+    rotate: -45deg;
+  }
+
+  /* ハンバーガーメニュー 中身が閉じている時 */
+  .ham-cont {
+    background-color: #193742;
+    width: 100%;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    right: 0;
+    text-align: center;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    translate: 110% 0;
+    transition: all 0.5s;
+  }
+
+  .ham-cont ul {
+    font-size: 2rem;
+    font-weight: 900;
+  }
+
+  .ham-cont a {
+    color: #f8f8ff;
+    width: 100%;
+    padding: 0 1em;
+    margin: 0.25em 0;
+  }
+
+  /* ハンバーガーメニュー 中身が開いている時 */
+  .open .ham-cont {
+    translate: 0 0;
+  }
+
+  .open .ham-cont ul {
+    display: grid;
+    gap: 45px;
+    font-size: 1.5rem;
+  }
+
+  /* 手順について */
+  #procedure {
+    background-size: cover;
+  }
+
+  /* フッター */
+  footer {
+    background-size: cover;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  /* ヘッダー */
+  header h1 {
+    width: 186px;
+  }
+
+  /* コンセプト */
+  .concept-contents {
+    grid-template-columns: none;
+    gap: 72px;
+  }
+
+  .thought {
+    display: flex;
+    flex-direction: row;
+    flex-direction: column;
+  }
+
+  /* 商品紹介 */
+  #products ul {
+    grid-template-columns: none;
+  }
+
+  /* 店舗情報 */
+  .shop-info-content {
+    grid-template-columns: none;
+  }
+
+  .address div {
+    font-size: 1rem;
+  }
+}
+
+@media screen and (max-width: 375px) {
+  /* コンセプト */
+  .concept-text {
+    background-size: 41%;
+    background-repeat: no-repeat;
+    background-position: 0 38%;
+  }
+
+  /* 店舗限定カフェ */
+  .cafe-contents {
+    padding-top: 141px;
+
+    background-size: 64%;
+    background-position:
+      -65% 2%,
+      200% 100%;
+  }
+
+  .cafe {
+    width: 100%;
+    max-width: 47%;
+    aspect-ratio: 177 / 139;
+    margin-bottom: 39px;
+  }
+
+  .menu1 {
+    position: absolute;
+    top: 10%;
+    left: 50%;
+
+    width: 100%;
+    max-width: 33%;
+    aspect-ratio: 124 / 81;
+  }
+
+  .menu2 {
+    position: absolute;
+    top: 20%;
+    right: 0;
+
+    width: 100%;
+    max-width: 30%;
+    aspect-ratio: 114 / 126;
+  }
+
+  .menu3 {
+    position: absolute;
+    bottom: 5%;
+    left: 3%;
+
+    width: 100%;
+    max-width: 30%;
+    aspect-ratio: 114 / 119;
+  }
+
+  .menu4 {
+    margin-top: 33%;
+    margin-left: 37%;
+    width: 100%;
+
+    max-width: 33%;
+    aspect-ratio: 124 / 81;
+  }
+
+  .menu5 {
+    position: absolute;
+    bottom: 10%;
+    right: 0;
+
+    width: 100%;
+    max-width: 41%;
+    aspect-ratio: 154 / 92;
+  }
+
+  /* 店舗情報 */
+  .address dt {
+    width: 150px;
+    font-weight: 600;
+  }
+
+  /* ヘッダー */
+  .footer-inner {
+    flex-direction: column;
+    text-align: center;
+  }
+}
