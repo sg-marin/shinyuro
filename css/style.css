@@ -533,6 +533,22 @@ header nav ul a {
   margin-top: 20px;
   line-height: 2.3em;
   color: #0d1805;
+  position: relative;
+}
+
+.about-text p:after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+
+  display: block;
+  background-image: url(../img/pattern.webp);
+  background-repeat: no-repeat;
+  background-size: contain;
+  width: 40vw;
+  aspect-ratio: 687.96 / 597;
+  mix-blend-mode: color-burn;
 }
 
 /* 店舗情報 */
@@ -799,6 +815,12 @@ footer::before {
     background-size: cover;
   }
 
+  /* 店舗情報 */
+  .shop-info-content {
+    grid-template-columns: none;
+    gap: 24px;
+  }
+
   /* フッター */
   footer {
     background-size: cover;
@@ -871,11 +893,12 @@ footer::before {
     width: 100%;
   } */
 
-  /* 店舗情報 */
-  .shop-info-content {
-    grid-template-columns: none;
+  /* 店舗限定カフェ */
+  .about-text p:after {
+    width: 70vw;
   }
 
+  /* 店舗情報 */
   .address div {
     font-size: 1rem;
   }
@@ -953,6 +976,13 @@ footer::before {
     width: 100%;
     max-width: 41%;
     aspect-ratio: 154 / 92;
+  }
+
+  .about-text p:after {
+    top: 40%;
+    right: -10%;
+
+    width: 100vw;
   }
 
   /* 店舗情報 */
