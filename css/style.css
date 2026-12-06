@@ -386,13 +386,26 @@ header nav ul a {
 }
 
 .procedure-text a {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
   font-size: 1.5rem;
   font-weight: 600;
   margin-top: 16px;
-  padding: 5px 33px 5px 11px;
+  padding: 5px 11px 5px 11px;
   border: 1px solid #384531;
   background-color: #f3f3f3;
+}
+
+.procedure-text a::after {
+  content: "";
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin-left: 12px;
+  background-image: url(../img/arrow.svg);
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
 }
 
 /* 店舗限定カフェ */
