@@ -275,18 +275,18 @@ header nav ul a {
 .product-tl {
   text-align: center;
   margin-top: 20px;
-
-  /* position: relative; */
 }
 
 .product-tl h2 {
   font-weight: 600;
+
+  /* position: relative; */
 }
 
 /* .product-tl h2::after {
   content: "";
   position: absolute;
-  top: -450%;
+  bottom: 0;
   right: -45%;
 
   display: block;
@@ -434,6 +434,8 @@ header nav ul a {
   background-position:
     -18% 2%,
     110% 100%;
+
+  overflow: hidden;
 }
 
 .cafe {
@@ -527,6 +529,17 @@ header nav ul a {
   width: 100%;
   max-width: 26%;
   aspect-ratio: 507 / 299;
+}
+
+.cafe-scroll-target {
+  opacity: 0;
+  translate: 0 20px;
+  transition: all 1s;
+}
+
+.fade-in {
+  opacity: 1;
+  translate: 0 0;
 }
 
 .cover img {
