@@ -97,6 +97,7 @@ header nav ul a {
     rgba(25, 55, 66, 0.975) 60%,
     rgba(25, 55, 66, 1) 100%
   );
+
   padding-top: 1176px;
   padding-bottom: 150px;
 
@@ -243,6 +244,10 @@ header nav ul a {
 /* 商品紹介 */
 #products {
   background-color: #536844;
+  background-image:
+    linear-gradient(#536844cf, #536844cf), url(../img/noise01.svg);
+  background-repeat: repeat;
+  background-size: 500px;
   padding-bottom: 150px;
 
   &::after {
@@ -409,6 +414,15 @@ header nav ul a {
 }
 
 /* 店舗限定カフェ */
+#cafe-info {
+  background-color: #536844;
+  background-image:
+    linear-gradient(#536844cf, #536844cf), url(../img/noise01.svg);
+  background-repeat: repeat;
+  background-size: 500px;
+
+  padding-bottom: 150px;
+}
 /* 注意：全てpositionで配置せず、基準となるもをmarginやpaddingで指定 */
 .cafe-contents {
   position: relative;
@@ -428,7 +442,7 @@ header nav ul a {
   aspect-ratio: 579 / 391;
 }
 
-.menu1 {
+.food01 {
   position: absolute;
   top: 13%;
   left: 40%;
@@ -438,11 +452,11 @@ header nav ul a {
   aspect-ratio: 382 / 251;
 }
 
-.menu1 span {
+.food01 span {
   position: relative;
 }
 
-.menu1 span::after {
+.food01 span::after {
   content: "";
   position: absolute;
   top: 100%;
@@ -459,7 +473,7 @@ header nav ul a {
   background-size: contain;
 }
 
-.menu2 {
+.food02 {
   position: absolute;
   top: 22%;
   right: 0;
@@ -470,7 +484,7 @@ header nav ul a {
 }
 
 /* 下の方に配置する要素はbottom基準で配置する */
-.menu3 {
+.food03 {
   position: absolute;
   bottom: 4%;
   left: 7%;
@@ -480,11 +494,11 @@ header nav ul a {
   aspect-ratio: 367 / 385;
 }
 
-.menu3 span {
+.food03 span {
   position: relative;
 }
 
-.menu3 span::after {
+.food03 span::after {
   content: "";
   position: absolute;
   top: 100%;
@@ -497,7 +511,7 @@ header nav ul a {
   background-size: contain;
 }
 
-.menu4 {
+.food04 {
   margin-top: 8%;
   margin-left: 35%;
   width: 100%;
@@ -505,7 +519,7 @@ header nav ul a {
   aspect-ratio: 382 / 251;
 }
 
-.menu5 {
+.food05 {
   position: absolute;
   bottom: 10%;
   right: 5%;
@@ -558,7 +572,6 @@ header nav ul a {
 
   background-color: #f7fff3;
   color: #273022;
-  margin-top: 150px;
   padding-bottom: 150px;
 }
 
@@ -929,7 +942,7 @@ footer::before {
     margin-bottom: 39px;
   }
 
-  .menu1 {
+  .food01 {
     position: absolute;
     top: 10%;
     left: 50%;
@@ -939,7 +952,7 @@ footer::before {
     aspect-ratio: 124 / 81;
   }
 
-  .menu2 {
+  .food02 {
     position: absolute;
     top: 20%;
     right: 0;
@@ -949,7 +962,7 @@ footer::before {
     aspect-ratio: 114 / 126;
   }
 
-  .menu3 {
+  .food03 {
     position: absolute;
     bottom: 5%;
     left: 3%;
@@ -959,7 +972,7 @@ footer::before {
     aspect-ratio: 114 / 119;
   }
 
-  .menu4 {
+  .food04 {
     margin-top: 33%;
     margin-left: 37%;
     width: 100%;
@@ -968,7 +981,7 @@ footer::before {
     aspect-ratio: 124 / 81;
   }
 
-  .menu5 {
+  .food05 {
     position: absolute;
     bottom: 10%;
     right: 0;
