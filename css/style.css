@@ -99,6 +99,8 @@ header nav ul a {
   );
   padding-top: 1176px;
   padding-bottom: 150px;
+
+  overflow: hidden;
 }
 
 #concept::before {
@@ -174,19 +176,25 @@ header nav ul a {
   top: 0;
   left: 0;
   width: 30%;
+  object-fit: cover;
 }
 
 .concept-graden-img {
   padding-top: 30%;
   padding-left: 15%;
-  width: 85%;
+  max-width: 547px;
+  aspect-ratio: 547 / 381.06;
+  object-fit: cover;
 }
 
 .thought {
   display: flex;
   /* 左右反対にする */
   flex-direction: row-reverse;
+  align-items: center;
   gap: 78px;
+
+  position: relative;
 }
 
 .thought-text {
@@ -194,6 +202,21 @@ header nav ul a {
   gap: 10px;
   width: fit-content;
   margin: auto;
+}
+
+.thought-text::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: -10%;
+
+  display: block;
+  background-image: url(../img/pattern.webp);
+  background-repeat: no-repeat;
+  background-size: contain;
+  width: 61.93vw;
+  aspect-ratio: 1189 / 1031.79;
+  mix-blend-mode: color-burn;
 }
 
 .thought-text h2 {
@@ -204,19 +227,23 @@ header nav ul a {
   font-weight: 500;
 }
 
-.factory-img {
-  max-width: 709px;
-  width: 100%;
-}
-
 .factory-img img {
-  aspect-ratio: 709 / 297;
+  width: 709px;
+  aspect-ratio: 709 / 297.71;
   object-fit: cover;
 }
 
+.thought-text h2,
+.thought-text p,
+.factory-img {
+  position: relative;
+  z-index: 1;
+}
+
 /* 商品紹介 */
-.products {
+#products {
   background-color: #536844;
+  padding-bottom: 150px;
 
   &::after {
     display: block;
@@ -226,13 +253,45 @@ header nav ul a {
   }
 }
 
+.section-break {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+.section-break img {
+  width: 100%;
+  min-width: 1200px;
+  height: auto;
+  object-fit: cover;
+  object-position: left center;
+  display: block;
+}
+
 .product-tl {
   text-align: center;
+  margin-top: 20px;
+
+  /* position: relative; */
 }
 
 .product-tl h2 {
   font-weight: 600;
 }
+
+/* .product-tl h2::after {
+  content: "";
+  position: absolute;
+  top: -450%;
+  right: -45%;
+
+  display: block;
+  background-image: url(../img/pattern.webp);
+  background-repeat: no-repeat;
+  background-size: contain;
+  width: 50vw;
+  aspect-ratio: 687.96 / 597;
+  mix-blend-mode: color-burn;
+} */
 
 .product-tl p {
   margin-top: 18px;
@@ -245,7 +304,24 @@ header nav ul a {
   grid-template-columns: repeat(3, 1fr);
   gap: 34px;
   margin-top: 98px;
+
+  /* position: relative; */
 }
+
+/* #products ul::before {
+  content: "";
+  position: absolute;
+  bottom: -90%;
+  left: -40%;
+
+  display: block;
+  background-image: url(../img/pattern.webp);
+  background-repeat: no-repeat;
+  background-size: contain;
+  width: 50vw;
+  aspect-ratio: 687.96 / 597;
+  mix-blend-mode: color-burn;
+} */
 
 #products li {
   position: relative;
@@ -288,7 +364,6 @@ header nav ul a {
 
 /* 手順について */
 #procedure {
-  margin-top: 150px;
   background-image: url(../img/obi02.webp);
   background-size: 120%;
   background-repeat: no-repeat;
@@ -735,10 +810,53 @@ footer::before {
     flex-direction: column;
   }
 
+  .thought-text {
+    gap: 25px;
+  }
+
+  .concept-img {
+    text-align: right;
+  }
+
+  .concept-tea-img {
+    width: 35%;
+  }
+
+  .concept-graden-img {
+    display: inline-block;
+  }
+
+  .thought-text::after {
+    top: -10%;
+    right: 0;
+
+    width: 100%;
+    aspect-ratio: auto;
+  }
+
   /* 商品紹介 */
+  /* .product-tl h2::after {
+    top: -300%;
+    right: -50%;
+
+    width: 100%;
+  } */
+
+  .section-break img {
+    object-fit: contain;
+    height: 40vh;
+  }
+
   #products ul {
     grid-template-columns: none;
   }
+  /* 
+  #products ul::before {
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+  } */
 
   /* 店舗情報 */
   .shop-info-content {
