@@ -218,6 +218,7 @@ header nav ul a {
   width: 61.93vw;
   aspect-ratio: 1189 / 1031.79;
   mix-blend-mode: color-burn;
+  opacity: 0.4;
 }
 
 .thought-text h2 {
